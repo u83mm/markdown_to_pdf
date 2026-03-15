@@ -1,0 +1,16 @@
+{% extends "base.twig" %}
+{% block title %}Markdown to PDF Converter{% endblock %}
+
+{% block main %}
+    <article>
+        <header>
+            <h2>Markdown to Pdf Converter</h2>
+        </header>
+
+        {% include "/convert_to_pdf/_form_convert_to_pdf.twig" %}
+
+        <footer>
+            <small>Powered by PHP 8.2+ & Dompdf</small>
+        </footer>
+    </article>    
+{% endblock main %}
