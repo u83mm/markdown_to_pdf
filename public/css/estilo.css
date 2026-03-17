@@ -241,6 +241,26 @@ select {
 	cursor: pointer;
 }
 
+.md-converter header{
+	text-align: center;
+}
+
+.md-converter form {
+	margin: 2em auto;
+	width: 80%;
+	text-align: center;
+	border: 1px solid lavender;
+	padding: 1em;
+
+	button {
+		border-radius: 0.5em;
+	}
+}
+
+.md-converter footer {
+	text-align: center;
+}
+
 
 /***************** Configuración para móviles **********************/
 @media (max-width:480px) {
