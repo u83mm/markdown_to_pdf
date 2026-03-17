@@ -61,17 +61,17 @@ final class Container
      */
     private function registerControllerFactories(): void
     {
-        $this->factories["\Application\Controller\LoginController"] = fn() => new \Application\Controller\LoginController(
+        $this->factories[\Application\Controller\LoginController::class] = fn() => new \Application\Controller\LoginController(
             $this->get('validate'),
             $this->get('query')
         );               
 
-        $this->factories["\Application\Controller\RegisterController"] = fn() => new \Application\Controller\RegisterController(
+        $this->factories[\Application\Controller\RegisterController::class] = fn() => new \Application\Controller\RegisterController(
             $this->get('validate'),
             $this->get('query')
         );
         
-        $this->factories["\Application\Controller\HomeController"] = fn() => new \Application\Controller\HomeController(
+        $this->factories[\Application\Controller\HomeController::class] = fn() => new \Application\Controller\HomeController(
             $this->get('markdown_converter')
         );
     }
@@ -79,6 +79,8 @@ final class Container
     /** We get a service or build a controller */
     public function get(string $id): object
     {
+        $id = ltrim($id, '\\');
+
         // If it's a controller defined in our factories
         if(isset($this->factories[$id])) {
             return $this->factories[$id]();
