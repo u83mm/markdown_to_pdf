@@ -36,6 +36,7 @@ RUN echo "ServerName 127.0.0.1" >> /etc/apache2/apache2.conf
 
 # Get latest Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+RUN composer self-update
 
 # Configure virtual host
 RUN mv /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/000-default.conf.old
